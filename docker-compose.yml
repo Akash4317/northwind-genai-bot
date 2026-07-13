@@ -1,15 +1,6 @@
 version: "3.9"
 
 services:
-  # Local MongoDB with Atlas Vector Search capability (plain community Mongo
-  # does NOT support $vectorSearch). Swap MONGODB_URI for a real Atlas
-  # cluster in production instead of running this.
-  # mongo:
-  #   image: mongodb/mongodb-atlas-local:latest
-  #   ports:
-  #     - "27017:27017"
-  #   volumes:
-  #     - mongo_data:/data/db
 
   backend:
     build: ./backend
@@ -17,10 +8,6 @@ services:
       - "8000:8000"
     env_file:
       - ./backend/.env
-    environment:
-      - MONGODB_URI=mongodb+srv://akashskylifts_db_user:DuCBmzrgCuAczO1W@cluster0.vfa9mxd.mongodb.net/
-    # depends_on:
-    #   - mongo
     volumes:
       - backend_data:/app/data
 
@@ -34,5 +21,4 @@ services:
       - backend
 
 volumes:
-  # mongo_data:
   backend_data:
