@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+venv/
+.env
+backend/.env
+backend/data/orders.db
+node_modules/
+.next/
+frontend/.env.local
+.DS_Store
